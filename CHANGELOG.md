@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-19
+
+### Added
+- **Phase 18 — PatternTrack**: a TidalCycles-style beat sequencer. `Pattern`, `PatternBank` and `PatternTrack`, a mini-notation (PATTERN_SYNTAX.md) compiled to events with per-event gain, pitch, pan, duration and probability, parameter curves on pattern voices (gain, pitch, pan, filter cutoffs; `CurveType` gains Saw, Perlin, Square and Triangle) and `AudioEngine::requestPatternTransition()` (immediate, on the beat, on the bar).
+- **Phase 19 — Audio input**: `AudioInput` captures from a microphone, a line in, an audio interface or a virtual device. `AudioInput::devices()` lists the inputs (id, name, channels, rate, the default); `open(AudioInputDescriptor, callback)` delivers 32-bit float interleaved samples on the audio thread until `close()`. CoreAudio (an `AudioQueue`; devices chosen through the HAL on macOS, the default input on iOS) and WASAPI (shared, event-driven capture on its own thread, 16- and 32-bit formats converted). Other platforms report that they don't capture yet. For reading timecode (LTC) from a set's timecode box in campello_fui, and any app that listens. Tests: `AudioInputDescriptor.Defaults` (universal), `AudioInput.*` (integration: listed, captured until closed, chosen by id, an unknown device refused), checked on macOS (a virtual input) and Windows (the built-in microphone).
+
+### Fixed
+- **Windows and Linux builds** (broken since Phase 18): the pattern compiler and mini-notation used `std::clamp` and `std::sort` without `<algorithm>`.
+- **Windows integration tests**: `campello_audio.dll` is copied next to them before test discovery runs them (discovery failed, so the copy never ran); `test_filters.cpp` uses `std::numbers::pi` (MSVC has no `M_PI` by default).
+
 ## [0.2.0] — 2026-04-27
 
 ### Added

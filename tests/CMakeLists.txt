@@ -96,6 +96,7 @@ if(BUILD_INTEGRATION_TESTS)
         platform/test_music.cpp
         platform/test_pattern_track.cpp
         platform/test_streaming.cpp
+        platform/test_input.cpp
     )
 
     if(${CMAKE_SYSTEM_NAME} STREQUAL "Emscripten")
@@ -115,8 +116,8 @@ if(BUILD_INTEGRATION_TESTS)
         GTest::gtest_main
     )
 
-    gtest_discover_tests(campello_audio_integration_tests)
-
+    # The DLL next to the tests first: discovery runs them right after the
+    # build, and post-build steps run in the order they're added.
     if(${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
         add_custom_command(TARGET campello_audio_integration_tests POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -124,4 +125,6 @@ if(BUILD_INTEGRATION_TESTS)
                 $<TARGET_FILE_DIR:campello_audio_integration_tests>
         )
     endif()
+
+    gtest_discover_tests(campello_audio_integration_tests)
 endif()

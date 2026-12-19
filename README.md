@@ -506,6 +506,33 @@ engine.oscillateVolume(h, 0.5f, 1.0f, 0.25);   // 4 Hz tremolo
 
 ---
 
+### Audio Input
+
+Capture from a microphone, a line in, an audio interface or a virtual device
+(CoreAudio and WASAPI; elsewhere `open()` fails and `error()` says why).
+Samples arrive on the audio thread: copy them out and return.
+
+```cpp
+#include <campello_audio/audio_input.hpp>
+
+for (const auto& d : AudioInput::devices())
+    std::printf("%s%s: %u ch @ %u Hz\n", d.isDefault ? "* " : "", d.name.c_str(), d.channels, d.sampleRate);
+
+AudioInput input;
+AudioInputDescriptor desc;        // deviceId empty: the default input
+if (!input.open(desc, [&](const float* samples, uint32_t frames, uint32_t channels) {
+        ring.write(samples, frames * channels);   // interleaved float, -1..1
+    }))
+    std::printf("%s\n", input.error().c_str());
+// ...
+input.close();                    // no callback after it returns
+```
+
+On macOS and iOS the system asks the user for microphone access the first
+time: apps need `NSMicrophoneUsageDescription` in their Info.plist.
+
+---
+
 ### Visualization
 
 ```cpp

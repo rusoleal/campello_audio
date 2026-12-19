@@ -1,5 +1,6 @@
 #include "compiler.hpp"
 #include <campello_audio/audio_source.hpp>
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <memory>

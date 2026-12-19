@@ -1,4 +1,5 @@
 #include "mini_notation.hpp"
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <memory>
