@@ -96,6 +96,7 @@ if(BUILD_INTEGRATION_TESTS)
         platform/test_music.cpp
         platform/test_pattern_track.cpp
         platform/test_streaming.cpp
+        platform/test_input.cpp
     )
 
     if(${CMAKE_SYSTEM_NAME} STREQUAL "Emscripten")
