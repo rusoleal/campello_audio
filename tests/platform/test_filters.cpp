@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <numbers>
 #include <campello_audio/audio_engine.hpp>
 #include <campello_audio/wav_source.hpp>
 #include <campello_audio/tone_source.hpp>
@@ -47,7 +48,7 @@ std::vector<uint8_t> makeSineWav(uint32_t sr = 44100, float freqHz = 1000.0f,
     for (uint32_t f = 0; f < frames; ++f) {
         const double t      = static_cast<double>(f) / sr;
         const int16_t samp  = static_cast<int16_t>(
-            32767.0 * std::sin(2.0 * M_PI * freqHz * t));
+            32767.0 * std::sin(2.0 * std::numbers::pi * freqHz * t));
         p16(static_cast<uint16_t>(samp));
     }
     return b;
