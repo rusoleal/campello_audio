@@ -5,9 +5,11 @@
 #include <campello_audio/audio_input.hpp>
 
 #include <windows.h>
+#include <initguid.h>  // defines the property keys below in this file
 #include <audioclient.h>
-#include <functiondiscoverykeys_devpkey.h>
 #include <mmdeviceapi.h>
+#include <propkeydef.h>
+#include <functiondiscoverykeys_devpkey.h>
 
 #include <atomic>
 #include <cstring>
