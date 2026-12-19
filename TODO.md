@@ -306,6 +306,27 @@ Keeps inaudible voices alive without spending DSP time on them.
 
 ---
 
+## Phase 18 — PatternTrack ✅
+
+- [x] `Pattern`, `PatternBank`, `PatternTrack`; mini-notation parser and compiler (`src/pi/pattern/`, PATTERN_SYNTAX.md)
+- [x] Per-event gain / pitch / pan / duration / probability; parameter curves on pattern voices
+- [x] `AudioEngine::requestPatternTransition()` (Immediate / OnBeat / OnBar)
+
+---
+
+## Phase 19 — Audio Input
+
+- [x] `AudioInput`: `devices()`, `open(AudioInputDescriptor, callback)`, `close()`; float32 interleaved samples on the audio thread
+- [x] CoreAudio: `AudioQueue` input; device list and choice through the HAL (macOS); the default input on iOS
+- [x] WASAPI: shared-mode, event-driven capture thread; 16- and 32-bit formats converted to float
+- [x] Tests: descriptor defaults (universal); listing, capturing until closed, by id, an unknown device (integration)
+- [ ] AAudio, PulseAudio / ALSA and Web Audio (getUserMedia) capture
+- [ ] iOS: choose among inputs (`AVAudioSession` preferred input) and set up the session for recording
+- [ ] Device change notifications (an interface plugged in or out while capturing)
+- [ ] Loopback capture of an output (WASAPI loopback, macOS process taps)
+
+---
+
 ## Backlog / Nice-to-Have
 
 - [ ] HRTF / binaural spatializer (Steam Audio / Resonance Audio integration)

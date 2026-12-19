@@ -66,6 +66,7 @@ Store it when you need to modify the voice after launch.
 | Sources      | `AudioSource` (base), `WavSource`, `OggSource`, `Mp3Source`, `ToneSource`, `AudioStream`, `RandomSource`, `MusicTrack` |
 | Submix       | `AudioBus` (is-a AudioSource) |
 | Playback     | `SoundHandle`, `PlayDescriptor` |
+| Input        | `AudioInput`, `AudioInputDescriptor`, `AudioInputDevice` (Phase 19: capture, CoreAudio and WASAPI) |
 | 3D Audio     | `ListenerDescriptor`, `AttenuationModel` |
 | Math         | `vector_math::Vector3<float>` (aliased as `Vec3` in descriptors/mixer) |
 | Filters      | `Filter` (base), `LowPassFilter`, `HighPassFilter`, `EchoFilter`, `ReverbFilter`, `CompressorFilter`, `LimiterFilter`, `ChorusFilter`, `FlangerFilter`, `PitchShiftFilter` |
