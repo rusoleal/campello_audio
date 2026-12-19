@@ -51,6 +51,15 @@ if(NOT stb_POPULATED)
     FetchContent_Populate(stb)
 endif()
 
+# Shared on desktop and Android by default; static for apps that link it
+# into their own binary (campello_fui). iOS and the web are always static.
+option(CAMPELLO_AUDIO_STATIC "Build campello_audio as a static library" OFF)
+if(CAMPELLO_AUDIO_STATIC)
+    set(CAMPELLO_AUDIO_LIBRARY_TYPE STATIC)
+else()
+    set(CAMPELLO_AUDIO_LIBRARY_TYPE SHARED)
+endif()
+
 if(${CMAKE_SYSTEM_NAME} STREQUAL "Android")
     include(android.cmake)
 elseif(${CMAKE_SYSTEM_NAME} STREQUAL "Darwin")
@@ -67,6 +76,9 @@ endif()
 
 # BUILD_TESTS=ON: Universal tests (constants, descriptors, math), no audio device required
 # BUILD_INTEGRATION_TESTS=ON: Platform audio tests, requires device, implies BUILD_TESTS=ON
+# Consumers get the public headers from the target.
+target_include_directories(${PROJECT_NAME} PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/inc>)
+
 option(BUILD_TESTS             "Build unit tests (universal, no audio device)"    OFF)
 option(BUILD_INTEGRATION_TESTS "Build audio integration tests (per-platform)"    OFF)
 
@@ -74,7 +86,8 @@ if(BUILD_INTEGRATION_TESTS)
     set(BUILD_TESTS ON)
 endif()
 
-if(BUILD_TESTS)
+# Only on its own: a consuming project's BUILD_TESTS isn't for these.
+if(BUILD_TESTS AND PROJECT_IS_TOP_LEVEL)
     enable_testing()
     add_subdirectory(tests)
 endif()

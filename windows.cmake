@@ -1,7 +1,7 @@
 file(GLOB_RECURSE PI_SOURCES   src/pi/*.cpp)
 file(GLOB_RECURSE WA_SOURCES   src/wasapi/*.cpp)
 
-add_library(${PROJECT_NAME} SHARED
+add_library(${PROJECT_NAME} ${CAMPELLO_AUDIO_LIBRARY_TYPE}
     ${PI_SOURCES}
     ${WA_SOURCES}
 )

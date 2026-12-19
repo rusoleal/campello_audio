@@ -8,7 +8,7 @@ pkg_check_modules(PULSE libpulse-simple)
 pkg_check_modules(ALSA  alsa)
 
 if(PULSE_FOUND)
-    add_library(${PROJECT_NAME} SHARED
+    add_library(${PROJECT_NAME} ${CAMPELLO_AUDIO_LIBRARY_TYPE}
         ${PI_SOURCES}
         ${PULSE_SOURCES}
     )
@@ -17,7 +17,7 @@ if(PULSE_FOUND)
     target_link_libraries(${PROJECT_NAME} vector_math ${PULSE_LIBRARIES})
     target_compile_definitions(${PROJECT_NAME} PRIVATE CAMPELLO_AUDIO_BACKEND_PULSE)
 elseif(ALSA_FOUND)
-    add_library(${PROJECT_NAME} SHARED
+    add_library(${PROJECT_NAME} ${CAMPELLO_AUDIO_LIBRARY_TYPE}
         ${PI_SOURCES}
         ${ALSA_SOURCES}
     )
